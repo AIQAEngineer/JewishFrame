@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShtetlFrames Slim — scrape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,560&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=1" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav">
+      <div class="nav-left">
+        <a class="brand-mark" href="/">Shtetl<span>Frames</span></a>
+      </div>
+      <div class="nav-links">
+        <a class="active" href="/">Scrape</a>
+        <a href="/review">Review</a>
+        <a href="/health">Health</a>
+      </div>
+    </nav>
+
+    <header class="page-head">
+      <h1>Scrape</h1>
+      <p class="section-lede" style="margin:0">
+        Add video URLs, run the scan, then keep the good moments in Review.
+        Stills are saved locally; videos are deleted after scanning.
+      </p>
+    </header>
+
+    <div class="stats" id="topStats">
+      <div class="stat"><strong>—</strong><span>Candidates</span></div>
+      <div class="stat"><strong>—</strong><span>Videos scanned</span></div>
+      <div class="stat"><strong>—</strong><span>Pending review</span></div>
+      <div class="stat"><strong>—</strong><span>Kept</span></div>
+    </div>
+
+    <section class="panel">
+      <h2>1 · Add a video URL</h2>
+      <p class="section-lede">
+        YouTube, direct video file, or an Archive.org item page. One URL per add.
+      </p>
+      <form class="add-source-form" id="addForm" novalidate>
+        <input id="addUrl" type="url" required placeholder="https://…" />
+        <button class="btn small" type="submit" id="addBtn">Add to queue</button>
+      </form>
+      <p id="addMsg" class="job-hint" style="min-height:1.2em"></p>
+
+      <div class="stats stats-3" id="queueStats">
+        <div class="stat"><strong>—</strong><span>In queue</span></div>
+        <div class="stat"><strong>—</strong><span>Pending scrape</span></div>
+        <div class="stat"><strong>—</strong><span>Done</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2 · Scrape</h2>
+      <p class="section-lede">
+        Parallel workers download each video, score frames, save stills, and clean up.
+      </p>
+      <div class="scrape-controls">
+        <label class="run-max-label">
+          <input type="radio" name="maxMode" value="all" checked /> All
+        </label>
+        <label class="run-max-label">
+          <input type="radio" name="maxMode" value="n" /> Limit
+          <input id="maxN" class="run-max-input" type="number" min="1" max="100000" value="25" step="1" inputmode="numeric" disabled />
+        </label>
+        <label class="run-max-label">Workers
+          <input id="workers" class="run-max-input" type="number" min="1" max="8" value="2" />
+        </label>
+        <button class="btn small" type="button" id="scrapeBtn">Start scrape</button>
+        <button class="btn ghost small" type="button" id="clearQueueBtn">Clear queue</button>
+      </div>
+      <div id="scrapeProgress" class="job-status" hidden>
+        <div class="job-bar"><span id="scrapeBar" style="width:0%"></span></div>
+        <pre id="scrapeMsg" class="job-log"></pre>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Queue</h2>
+      <div class="queue-toolbar">
+        <input id="queueSearch" type="search" placeholder="Search title, URL, error…" autocomplete="off" />
+        <select id="queueStatus" aria-label="Filter status">
+          <option value="">All statuses</option>
+          <option value="downloading">downloading</option>
+          <option value="scanning">scanning</option>
+          <option value="pending">pending</option>
+          <option value="queued">queued</option>
+          <option value="done">done</option>
+          <option value="error">error</option>
+        </select>
+        <span id="queuePageMeta" class="queue-meta">—</span>
+        <button type="button" class="btn ghost small" id="queuePrev" disabled>Prev</button>
+        <button type="button" class="btn ghost small" id="queueNext" disabled>Next</button>
+      </div>
+      <div class="queue-table-wrap">
+        <table class="queue-table" aria-label="Queued videos">
+          <thead>
+            <tr>
+              <th class="col-id">ID</th>
+              <th>Status</th>
+              <th>Title</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="queueTableBody">
+            <tr><td colspan="4" class="empty-cell">Queue empty — add a URL above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      ShtetlFrames Slim · SQLite · local stills · videos deleted after scan
+    </footer>
+  </div>
+
+  <script src="/assets/app.js?v=1"></script>
+</body>
+</html>

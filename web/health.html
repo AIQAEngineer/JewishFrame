@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Health — ShtetlFrames Slim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,560&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css?v=1" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav">
+      <div class="nav-left">
+        <a class="brand-mark" href="/">Shtetl<span>Frames</span></a>
+      </div>
+      <div class="nav-links">
+        <a href="/">Scrape</a>
+        <a href="/review">Review</a>
+        <a class="active" href="/health">Health</a>
+      </div>
+    </nav>
+
+    <header class="review-head">
+      <div>
+        <h1>Ops health</h1>
+        <p class="section-lede" style="margin:0">
+          Live scrape / queue / review snapshot. Auto-refreshes every 3s.
+        </p>
+      </div>
+      <div class="filters">
+        <span class="health-meta" id="healthMeta">…</span>
+        <button class="btn ghost small" id="refreshHealth" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <div class="health-alerts" id="healthAlerts"></div>
+
+    <div class="health-grid">
+      <section class="health-panel">
+        <h2>Scrape job</h2>
+        <div class="health-jobs" id="healthJob"></div>
+        <div class="job-bar" style="margin-top:0.6rem"><span id="healthJobBar" style="width:0%"></span></div>
+        <pre class="job-log" id="healthJobMsg" style="margin-top:0.6rem" hidden></pre>
+      </section>
+      <section class="health-panel">
+        <h2>Queue</h2>
+        <div class="health-stats" id="healthQueue"></div>
+      </section>
+      <section class="health-panel">
+        <h2>Review</h2>
+        <div class="health-stats" id="healthCandidates"></div>
+      </section>
+    </div>
+
+    <section class="health-panel health-pods-panel">
+      <h2>Active workers</h2>
+      <div class="queue-table-wrap">
+        <table class="queue-table health-pod-table">
+          <thead>
+            <tr>
+              <th class="col-id">ID</th>
+              <th>Phase</th>
+              <th>Title</th>
+              <th>Detail</th>
+              <th>Elapsed</th>
+            </tr>
+          </thead>
+          <tbody id="healthWorkers"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/assets/health.js?v=1"></script>
+</body>
+</html>
