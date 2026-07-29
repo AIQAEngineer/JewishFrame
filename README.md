@@ -1,4 +1,4 @@
-# ShtetlFrames Slim
+# JewishFrame
 
 A slim, fully local pipeline for finding traditional Orthodox (Hasidic + Litvish) dress
 in archival film (~1900–1950). Three pages, one job:
